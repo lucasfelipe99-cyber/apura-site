@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ANTES DE PUBLICAR, troque (Ctrl+H) em todo o arquivo:
+    apuradigital.com.br      -> o domínio registrado
+    lucas@apuradigital.com.br -> o e-mail criado
+    Apura                    -> o nome da marca, se mudar
+-->
+<title>Apura | Resultado financeiro e campanhas para sellers de marketplace</title>
+<meta name="description" content="A Apura apura o resultado de quem vende em marketplace: faturamento, taxas, imposto, anúncios e margem por produto, em um relatório conferido todos os dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #12302F;
+    --verde: #1E5A52;
+    --papel: #FFFFFF;
+    --pauta: #E6EFEC;
+    --pauta-linha: #C9DAD5;
+    --ambar: #F0B44C;
+    --debito: #A6402B;
+    --texto: #22312F;
+    --suave: #566663;
+    --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --corpo: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--corpo);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--texto);
+    background: var(--papel);
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--ambar);
+    outline-offset: 3px;
+  }
+  .largura { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); color: var(--tinta); margin: 0; line-height: 1.08; }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.015em; }
+  h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+  p { margin: 0; max-width: 62ch; }
+
+  /* topo */
+  .topo { background: var(--tinta); color: #fff; }
+  .topo .largura { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+  .marca { font-family: var(--display); font-weight: 700; font-size: 1.5rem; text-decoration: none; letter-spacing: -0.02em; }
+  .marca span { color: var(--ambar); }
+  .topo nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.95rem; }
+  .topo nav a { text-decoration: none; opacity: 0.85; }
+  .topo nav a:hover { opacity: 1; text-decoration: underline; }
+
+  /* abertura */
+  .abertura { background: var(--tinta); color: #fff; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
+  .abertura .largura { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .abertura h1 { color: #fff; }
+  .abertura .lide { margin-top: 1.5rem; font-size: 1.2rem; color: #D5E3DF; max-width: 46ch; }
+  .acoes { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .botao {
+    display: inline-block; background: var(--ambar); color: var(--tinta);
+    font-weight: 600; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 6px;
+  }
+  .botao:hover { background: #F6C56E; }
+  .acoes .segundo { color: #fff; text-underline-offset: 4px; }
+
+  /* demonstrativo */
+  .demonstrativo {
+    background: var(--papel); color: var(--texto);
+    border-radius: 10px; padding: 1.5rem 1.5rem 1.25rem;
+    box-shadow: 14px 14px 0 var(--verde);
+    font-variant-numeric: tabular-nums;
+  }
+  .demonstrativo caption { text-align: left; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--tinta); padding-bottom: 0.75rem; }
+  .demonstrativo table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .demonstrativo th { text-align: left; font-weight: 400; padding: 0.5rem 0; }
+  .demonstrativo td { text-align: right; padding: 0.5rem 0; white-space: nowrap; }
+  .demonstrativo tr + tr th, .demonstrativo tr + tr td { border-top: 1px solid var(--pauta-linha); }
+  .demonstrativo .menos td { color: var(--debito); }
+  .demonstrativo .total th, .demonstrativo .total td {
+    border-top: 2px solid var(--tinta); font-weight: 600; font-size: 1.15rem; color: var(--tinta); padding-top: 0.8rem;
+  }
+  .demonstrativo .total td span { background: var(--ambar); padding: 0.1rem 0.45rem; border-radius: 4px; }
+  .demonstrativo small { display: block; margin-top: 0.9rem; color: var(--suave); font-size: 0.82rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .demonstrativo tbody tr { opacity: 0; animation: lancar 0.4s ease-out forwards; }
+    .demonstrativo tbody tr:nth-child(1) { animation-delay: 0.15s; }
+    .demonstrativo tbody tr:nth-child(2) { animation-delay: 0.35s; }
+    .demonstrativo tbody tr:nth-child(3) { animation-delay: 0.55s; }
+    .demonstrativo tbody tr:nth-child(4) { animation-delay: 0.75s; }
+    .demonstrativo tbody tr:nth-child(5) { animation-delay: 0.95s; }
+    .demonstrativo tbody tr:nth-child(6) { animation-delay: 1.15s; }
+    .demonstrativo tbody tr:nth-child(7) { animation-delay: 1.5s; }
+    @keyframes lancar { to { opacity: 1; } }
+  }
+
+  /* blocos */
+  .bloco { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .bloco > .largura > h2 + p { margin-top: 1rem; color: var(--suave); font-size: 1.1rem; }
+  .pautado { background: var(--pauta); }
+
+  .servicos { margin-top: 3rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 4rem; }
+  .servicos article { padding-block: 1.75rem; border-top: 2px solid var(--tinta); }
+  .servicos p { margin-top: 0.6rem; }
+
+  .canais { margin: 2.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .canais li { background: var(--papel); border: 1px solid var(--pauta-linha); border-radius: 999px; padding: 0.45rem 1rem; font-weight: 500; }
+
+  .passos { margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .passos li { counter-increment: passo; }
+  .passos li::before {
+    content: counter(passo); display: block; font-family: var(--display); font-weight: 700;
+    font-size: 3rem; line-height: 1; color: var(--verde); margin-bottom: 0.75rem;
+  }
+  .passos p { margin-top: 0.5rem; font-size: 1rem; }
+
+  .dados .largura { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); }
+  .dados ul { margin: 0; padding-left: 1.2rem; }
+  .dados li { margin-bottom: 0.8rem; max-width: 60ch; }
+
+  .contato { background: var(--tinta); color: #fff; }
+  .contato h2 { color: #fff; }
+  .contato p { margin-top: 1rem; color: #D5E3DF; }
+  .contato .email { display: inline-block; margin-top: 2rem; font-family: var(--display); font-size: clamp(1.4rem, 3.6vw, 2.4rem); font-weight: 700; color: var(--ambar); text-underline-offset: 6px; word-break: break-word; }
+
+  footer { background: #0B2221; color: #B9CBC7; font-size: 0.9rem; padding-block: 2rem; }
+  footer .largura { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  footer p { max-width: none; }
+
+  @media (max-width: 860px) {
+    .abertura .largura, .dados .largura { grid-template-columns: 1fr; }
+    .servicos { grid-template-columns: 1fr; }
+    .passos { grid-template-columns: repeat(2, 1fr); }
+    .demonstrativo { box-shadow: 8px 8px 0 var(--verde); }
+    .topo nav { display: none; }
+  }
+  @media (max-width: 480px) {
+    .passos { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="largura">
+    <a class="marca" href="#inicio">apura<span>.</span></a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#dados">Uso de dados</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="abertura">
+    <div class="largura">
+      <div>
+        <h1>Quanto sobrou de cada venda no marketplace?</h1>
+        <p class="lide">A Apura junta vendas, taxas, imposto, custo e anúncios de todas as suas contas e entrega a margem por produto, conferida todos os dias.</p>
+        <div class="acoes">
+          <a class="botao" href="#contato">Falar com a Apura</a>
+          <a class="segundo" href="#servicos">Ver os serviços</a>
+        </div>
+      </div>
+
+      <div class="demonstrativo">
+        <table>
+          <caption>Apuração de um produto no mês</caption>
+          <tbody>
+            <tr><th scope="row">Faturamento bruto</th><td>R$ 10.000,00</td></tr>
+            <tr class="menos"><th scope="row">Comissão do marketplace</th><td>− R$ 1.400,00</td></tr>
+            <tr class="menos"><th scope="row">Tarifa de frete</th><td>− R$ 900,00</td></tr>
+            <tr class="menos"><th scope="row">Imposto</th><td>− R$ 1.200,00</td></tr>
+            <tr class="menos"><th scope="row">Anúncios e afiliados</th><td>− R$ 1.100,00</td></tr>
+            <tr class="menos"><th scope="row">Custo do produto</th><td>− R$ 3.600,00</td></tr>
+            <tr class="total"><th scope="row">Margem</th><td><span>R$ 1.800,00</span></td></tr>
+          </tbody>
+        </table>
+        <small>Valores de exemplo, para mostrar o formato do relatório.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="servicos">
+    <div class="largura">
+      <h2>O que a Apura faz</h2>
+      <p>Trabalhamos para sellers e marcas que vendem em mais de um marketplace e precisam enxergar o resultado financeiro da operação inteira em um lugar só.</p>
+
+      <div class="servicos">
+        <article>
+          <h3>Relatório financeiro consolidado</h3>
+          <p>Faturamento, cancelamentos, comissão, frete, imposto e custo de cada item vendido, por conta, marketplace, produto e dia.</p>
+        </article>
+        <article>
+          <h3>Gestão e acompanhamento de campanhas</h3>
+          <p>Investimento, cliques e receita de anúncios ligados ao produto vendido, para saber o que cada campanha devolveu em margem, e não só em vendas.</p>
+        </article>
+        <article>
+          <h3>Afiliados e criadores</h3>
+          <p>Comissões de afiliados ligadas ao pedido que geraram, separando a venda orgânica da venda por afiliado.</p>
+        </article>
+        <article>
+          <h3>Forecast do mês</h3>
+          <p>Projeção de faturamento e margem com base no ritmo real de vendas, com alerta quando o mês começa a fechar abaixo do previsto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco pautado">
+    <div class="largura">
+      <h2>Canais que apuramos</h2>
+      <p>Cada marketplace exporta os dados de um jeito. A Apura padroniza tudo no mesmo plano de contas.</p>
+      <ul class="canais">
+        <li>Mercado Livre</li>
+        <li>Shopee</li>
+        <li>TikTok Shop</li>
+        <li>Amazon</li>
+        <li>Magalu</li>
+        <li>Casas Bahia</li>
+        <li>Temu</li>
+        <li>Madeira Madeira</li>
+        <li>Site próprio</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco" id="como-funciona">
+    <div class="largura">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li>
+          <h3>Coleta</h3>
+          <p>Recebemos os relatórios de vendas, anúncios e afiliados de cada conta, com a autorização do cliente.</p>
+        </li>
+        <li>
+          <h3>Tratamento</h3>
+          <p>Aplicamos as taxas de cada canal, o imposto e a tabela de custos do cliente em cada item vendido.</p>
+        </li>
+        <li>
+          <h3>Conferência</h3>
+          <p>Os totais do relatório final são comparados com os relatórios de origem antes de qualquer entrega.</p>
+        </li>
+        <li>
+          <h3>Entrega</h3>
+          <p>O cliente recebe o painel e o resumo do mês: o que vendeu, o que custou e onde agir.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloco pautado dados" id="dados">
+    <div class="largura">
+      <div>
+        <h2>Uso de dados e integrações</h2>
+      </div>
+      <div>
+        <ul>
+          <li>Acessamos apenas as contas de marketplace e de anúncios que o próprio cliente autoriza, e somente para produzir os relatórios dele.</li>
+          <li>A integração com a TikTok API for Business serve para ler dados de campanhas, investimento e desempenho das contas autorizadas, e para apoiar a gestão dessas campanhas a pedido do cliente.</li>
+          <li>Os dados de um cliente não são compartilhados com outros clientes nem vendidos a terceiros.</li>
+          <li>O cliente pode revogar o acesso e pedir a exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:lucas@apuradigital.com.br">lucas@apuradigital.com.br</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco contato" id="contato">
+    <div class="largura">
+      <h2>Fale com a Apura</h2>
+      <p>Conte quais marketplaces você usa e quantas contas tem. Respondemos com o que é preciso para começar a apuração.</p>
+      <a class="email" href="mailto:lucas@apuradigital.com.br">lucas@apuradigital.com.br</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="largura">
+    <p>Apura é uma marca de LUCAS FELIPE FERREIRA LTDA · Brasil</p>
+    <p><a href="https://apuradigital.com.br/">apuradigital.com.br</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
