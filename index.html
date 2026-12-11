@@ -3,284 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!--
-  ANTES DE PUBLICAR, troque (Ctrl+H) em todo o arquivo:
-    apuradigital.com      -> o domínio registrado
-    lucas@apuradigital.com -> o e-mail criado
-    Apura                    -> o nome da marca, se mudar
--->
-<title>Apura | Resultado financeiro e campanhas para sellers de marketplace</title>
-<meta name="description" content="A Apura apura o resultado de quem vende em marketplace: faturamento, taxas, imposto, anúncios e margem por produto, em um relatório conferido todos os dias.">
+<script>document.documentElement.classList.add('js')</script>
+<title>Apura | Consultoria e mentoria financeira</title>
+<meta name="description" content="A Apura é uma consultoria financeira para empresas e pessoas. Organizamos caixa, rotina e margem com ferramentas que nós mesmos construímos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  html, body { background: #0C1626; overflow-x: clip; }
   :root {
-    --tinta: #12302F;
-    --verde: #1E5A52;
-    --papel: #FFFFFF;
-    --pauta: #E6EFEC;
-    --pauta-linha: #C9DAD5;
+    --tinta: #0C1626;
+    --tinta-2: #16233A;
+    --papel: #EEF0F4;
+    --cartao: #FFFFFF;
+    --linha: #CBD2DD;
     --ambar: #F0B44C;
-    --debito: #A6402B;
-    --texto: #22312F;
-    --suave: #566663;
+    --texto: #1C2430;
+    --suave: #566072;
+    --claro: #D2DAE6;
     --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
     --corpo: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --entra: cubic-bezier(0.16, 1, 0.3, 1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: var(--corpo);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--texto);
-    background: var(--papel);
+    margin: 0; font-family: var(--corpo); font-size: 1.0625rem; line-height: 1.55;
+    letter-spacing: -0.01em; color: var(--texto);
   }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--ambar);
-    outline-offset: 3px;
-  }
-  .largura { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-  h1, h2, h3 { font-family: var(--display); color: var(--tinta); margin: 0; line-height: 1.08; }
-  h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-weight: 700; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.015em; }
-  h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-  p { margin: 0; max-width: 62ch; }
+  a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1; letter-spacing: -0.03em; }
+  h1 { font-size: clamp(2.6rem, 7.2vw, 6rem); font-weight: 700; line-height: 0.95; }
+  h2 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; }
+  h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+  p { margin: 0; max-width: 60ch; }
+  .largura { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 
-  /* topo */
-  .topo { background: var(--tinta); color: #fff; }
-  .topo .largura { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
-  .marca { font-family: var(--display); font-weight: 700; font-size: 1.5rem; text-decoration: none; letter-spacing: -0.02em; }
-  .marca span { color: var(--ambar); }
-  .topo nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.95rem; }
-  .topo nav a { text-decoration: none; opacity: 0.85; }
-  .topo nav a:hover { opacity: 1; text-decoration: underline; }
+  .botao {
+    display: inline-block; background: var(--ambar); color: var(--tinta); font-weight: 600;
+    text-decoration: none; padding: 0.9rem 1.5rem; border-radius: 999px;
+    transition: background-color 200ms;
+  }
+  .botao:hover { background: #F7C977; }
+  .botao { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .canais { margin-top: 2.25rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .canal { display: inline-block; padding: 0.85rem 1.4rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; font-weight: 600; transition: border-color 200ms; }
+  .canal:hover { border-color: #fff; }
+  .quem { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .quem img { width: 100%; height: auto; border-radius: 28px; display: block; }
+  .quem h3 { margin-top: 1.75rem; color: var(--tinta); }
+  .quem p { margin-top: 0.9rem; }
 
   /* abertura */
-  .abertura { background: var(--tinta); color: #fff; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
-  .abertura .largura { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .abertura h1 { color: #fff; }
-  .abertura .lide { margin-top: 1.5rem; font-size: 1.2rem; color: #D5E3DF; max-width: 46ch; }
-  .acoes { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-  .botao {
-    display: inline-block; background: var(--ambar); color: var(--tinta);
-    font-weight: 600; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 6px;
-  }
-  .botao:hover { background: #F6C56E; }
-  .acoes .segundo { color: #fff; text-underline-offset: 4px; }
+  .abertura { background: var(--tinta); color: #fff; min-height: 100svh; display: flex; flex-direction: column; }
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+  .marca { font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-decoration: none; letter-spacing: -0.03em; }
+  .marca i { font-style: normal; color: var(--ambar); }
+  .topo nav { display: flex; gap: 1.75rem; font-size: 0.95rem; }
+  .topo nav a { text-decoration: none; color: var(--claro); }
+  .topo nav a:hover { color: #fff; }
+  .abertura .miolo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 3rem 5rem; }
+  .abertura h1 { max-width: 14ch; }
+  .abertura .lide { margin-top: 1.75rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--claro); max-width: 52ch; }
+  .acoes { margin-top: 2.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .acoes .segundo { color: #fff; text-underline-offset: 5px; }
 
-  /* demonstrativo */
-  .demonstrativo {
-    background: var(--papel); color: var(--texto);
-    border-radius: 10px; padding: 1.5rem 1.5rem 1.25rem;
-    box-shadow: 14px 14px 0 var(--verde);
-    font-variant-numeric: tabular-nums;
-  }
-  .demonstrativo caption { text-align: left; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--tinta); padding-bottom: 0.75rem; }
-  .demonstrativo table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
-  .demonstrativo th { text-align: left; font-weight: 400; padding: 0.5rem 0; }
-  .demonstrativo td { text-align: right; padding: 0.5rem 0; white-space: nowrap; }
-  .demonstrativo tr + tr th, .demonstrativo tr + tr td { border-top: 1px solid var(--pauta-linha); }
-  .demonstrativo .menos td { color: var(--debito); }
-  .demonstrativo .total th, .demonstrativo .total td {
-    border-top: 2px solid var(--tinta); font-weight: 600; font-size: 1.15rem; color: var(--tinta); padding-top: 0.8rem;
-  }
-  .demonstrativo .total td span { background: var(--ambar); padding: 0.1rem 0.45rem; border-radius: 4px; }
-  .demonstrativo small { display: block; margin-top: 0.9rem; color: var(--suave); font-size: 0.82rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .demonstrativo tbody tr { opacity: 0; animation: lancar 0.4s ease-out forwards; }
-    .demonstrativo tbody tr:nth-child(1) { animation-delay: 0.15s; }
-    .demonstrativo tbody tr:nth-child(2) { animation-delay: 0.35s; }
-    .demonstrativo tbody tr:nth-child(3) { animation-delay: 0.55s; }
-    .demonstrativo tbody tr:nth-child(4) { animation-delay: 0.75s; }
-    .demonstrativo tbody tr:nth-child(5) { animation-delay: 0.95s; }
-    .demonstrativo tbody tr:nth-child(6) { animation-delay: 1.15s; }
-    .demonstrativo tbody tr:nth-child(7) { animation-delay: 1.5s; }
-    @keyframes lancar { to { opacity: 1; } }
-  }
+  /* quem somos */
+  .origem { background: var(--tinta); color: #fff; padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem); }
+  .origem h2 { max-width: 20ch; }
+  .origem__texto { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); }
+  .origem__texto p { color: var(--claro); font-size: 1.15rem; }
+  .origem__sub { margin-top: clamp(3.5rem, 7vw, 6rem); color: var(--ambar); }
+  .dores { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .dores li { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1rem, 4vw, 4rem); align-items: baseline; padding-block: 1.6rem; border-top: 1px solid rgba(255,255,255,0.16); }
+  .dores strong { font-family: var(--display); font-weight: 700; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .dores span { color: var(--claro); max-width: 52ch; }
 
-  /* blocos */
-  .bloco { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
-  .bloco > .largura > h2 + p { margin-top: 1rem; color: var(--suave); font-size: 1.1rem; }
-  .pautado { background: var(--pauta); }
+  /* jornada: o palco preso */
+  .palco { position: relative; background: var(--tinta); color: #fff; }
+  .js .palco { height: 420svh; }
+  .palco__pino { padding-block: 4rem; }
+  .js .palco__pino { position: sticky; top: 0; height: 100svh; overflow: hidden; padding-block: 0; display: flex; align-items: center; }
+  .palco__grade { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .palco h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
+  .barras { display: flex; gap: 6px; margin: 1.5rem 0 1.75rem; }
+  .barras span { height: 4px; width: 44px; border-radius: 2px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .barras b { display: block; height: 100%; width: 100%; background: var(--ambar); transform-origin: left; transform: scaleX(0); }
+  .etapas { position: relative; margin: 0; padding: 0; list-style: none; }
+  .etapas li + li { margin-top: 1.75rem; }
+  .etapas .n { font-family: var(--display); color: var(--ambar); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .etapas h3 { margin-top: 0.35rem; }
+  .etapas p { margin-top: 0.7rem; color: var(--claro); max-width: 40ch; font-size: 1.125rem; }
+  .js .etapas { min-height: 15.5rem; }
+  .js .etapas li { position: absolute; inset: 0 auto auto 0; margin: 0; opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 350ms var(--entra), transform 350ms var(--entra); pointer-events: none; }
+  .js .etapas li.ligada { opacity: 1; transform: none; pointer-events: auto; }
+  .grafico { width: 100%; height: auto; display: block; }
+  .grafico text { font-family: var(--corpo); font-size: 26px; fill: var(--claro); }
+  .js .trechos path { stroke-dashoffset: 1; }
+  .js .pontos g { opacity: 0; transition: opacity 300ms; }
+  .js .pontos g.ligado { opacity: 1; }
+  .cursor { display: none; }
+  .js .cursor { display: block; }
 
-  .servicos { margin-top: 3rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 4rem; }
-  .servicos article { padding-block: 1.75rem; border-top: 2px solid var(--tinta); }
-  .servicos p { margin-top: 0.6rem; }
+  /* blocos claros */
+  .bloco { background: var(--papel); padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .bloco--branco { background: var(--cartao); }
+  .bloco .entrada { margin-top: 1.25rem; font-size: 1.15rem; color: var(--suave); }
+  .bloco h2 { color: var(--tinta); max-width: 18ch; }
 
-  .canais { margin: 2.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .canais li { background: var(--papel); border: 1px solid var(--pauta-linha); border-radius: 999px; padding: 0.45rem 1rem; font-weight: 500; }
+  .ferramentas { margin-top: 3.5rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); }
+  .ferramenta { background: var(--cartao); border-radius: 28px; padding: 2rem; display: flex; flex-direction: column; }
+  .ferramenta h3 { color: var(--tinta); }
+  .ferramenta p { margin-top: 0.9rem; }
+  .ferramenta ul { margin: 1.5rem 0 0; padding: 1.25rem 0 0; list-style: none; border-top: 1px solid var(--linha); font-size: 0.97rem; color: var(--suave); }
+  .ferramenta li + li { margin-top: 0.45rem; }
 
-  .passos { margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-  .passos li { counter-increment: passo; }
-  .passos li::before {
-    content: counter(passo); display: block; font-family: var(--display); font-weight: 700;
-    font-size: 3rem; line-height: 1; color: var(--verde); margin-bottom: 0.75rem;
-  }
-  .passos p { margin-top: 0.5rem; font-size: 1rem; }
+  .frentes { margin-top: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+  .frentes article { border-top: 3px solid var(--tinta); padding-top: 1.5rem; }
+  .frentes h3 { color: var(--tinta); }
+  .frentes p { margin-top: 0.9rem; }
+  .frentes ul { margin: 1.25rem 0 0; padding-left: 1.2rem; }
+  .frentes li { margin-bottom: 0.5rem; max-width: 52ch; }
+  .frentes--tres { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+  .nota { margin-top: 2.5rem; font-size: 0.95rem; color: var(--suave); }
 
-  .dados .largura { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); }
-  .dados ul { margin: 0; padding-left: 1.2rem; }
-  .dados li { margin-bottom: 0.8rem; max-width: 60ch; }
-
-  .contato { background: var(--tinta); color: #fff; }
-  .contato h2 { color: #fff; }
-  .contato p { margin-top: 1rem; color: #D5E3DF; }
-  .contato .email { display: inline-block; margin-top: 2rem; font-family: var(--display); font-size: clamp(1.4rem, 3.6vw, 2.4rem); font-weight: 700; color: var(--ambar); text-underline-offset: 6px; word-break: break-word; }
-
-  footer { background: #0B2221; color: #B9CBC7; font-size: 0.9rem; padding-block: 2rem; }
-  footer .largura { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .contato { background: var(--tinta); color: #fff; padding-block: clamp(4.5rem, 10vw, 8rem); }
+  .contato p { margin-top: 1.25rem; color: var(--claro); font-size: 1.15rem; }
+  .contato .email { display: inline-block; margin-top: 2.25rem; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.5rem, 4.4vw, 3.25rem); color: var(--ambar); text-underline-offset: 8px; word-break: break-word; }
+  footer { background: #070E19; color: #A7B2C2; font-size: 0.9rem; padding-block: 2rem; }
+  footer .largura { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   footer p { max-width: none; }
 
-  @media (max-width: 860px) {
-    .abertura .largura, .dados .largura { grid-template-columns: 1fr; }
-    .servicos { grid-template-columns: 1fr; }
-    .passos { grid-template-columns: repeat(2, 1fr); }
-    .demonstrativo { box-shadow: 8px 8px 0 var(--verde); }
-    .topo nav { display: none; }
+  /* entradas */
+  .js [data-entra] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.8s var(--entra), transform 0.8s var(--entra); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js [data-entra].dentro { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-entra] { opacity: 1; transform: none; transition: none; }
+    .js .etapas li { transition: none; }
   }
-  @media (max-width: 480px) {
-    .passos { grid-template-columns: 1fr; }
+
+  @media (max-width: 900px) {
+    .topo nav { display: none; }
+    .palco__grade { grid-template-columns: 1fr; gap: 1.5rem; }
+    .palco__grade > .lado-grafico { order: -1; }
+    .ferramentas, .frentes, .frentes--tres, .quem, .origem__texto, .dores li { grid-template-columns: 1fr; }
+    .dores li { gap: 0.5rem; }
+    .quem img { max-width: 320px; }
+    .js .etapas { min-height: 17rem; }
+    .barras { margin: 1rem 0 1.25rem; }
+    .grafico text { font-size: 40px; transform: translate(40px, 34px); }
+    .etapas p { font-size: 1.0625rem; }
   }
 </style>
 </head>
 <body>
 
-<header class="topo">
-  <div class="largura">
-    <a class="marca" href="#inicio">apura<span>.</span></a>
+<header class="abertura" id="inicio">
+  <div class="largura topo">
+    <a class="marca" href="#inicio">apura<i>.</i></a>
     <nav aria-label="Seções">
-      <a href="#servicos">Serviços</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#dados">Uso de dados</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#jornada">Como trabalhamos</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#consultoria">Consultoria e mentoria</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
+  <div class="largura miolo">
+    <h1>O dinheiro do negócio, claro o bastante para decidir.</h1>
+    <p class="lide">A Apura é uma consultoria financeira. Organizamos o caixa, a rotina e a margem de empresas, e ensinamos pessoas a cuidar das próprias finanças, com ferramentas que nós mesmos construímos.</p>
+    <div class="acoes">
+      <a class="botao" href="https://wa.me/5519999492038?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Apura%20e%20quero%20falar%20sobre%20consultoria%20financeira." target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Falar no WhatsApp</span></a>
+      <a class="segundo" href="#jornada">Ver como trabalhamos</a>
+    </div>
+  </div>
 </header>
 
-<main id="inicio">
+<main>
 
-  <section class="abertura">
+  <section class="origem" id="quem-somos">
     <div class="largura">
-      <div>
-        <h1>Quanto sobrou de cada venda no marketplace?</h1>
-        <p class="lide">A Apura junta vendas, taxas, imposto, custo e anúncios de todas as suas contas e entrega a margem por produto, conferida todos os dias.</p>
-        <div class="acoes">
-          <a class="botao" href="#contato">Falar com a Apura</a>
-          <a class="segundo" href="#servicos">Ver os serviços</a>
-        </div>
+      <h2 data-entra>A Apura nasceu das dores de quem toca um negócio</h2>
+      <div class="origem__texto">
+        <p data-entra>Antes de ser uma empresa, a Apura era o trabalho do dia a dia dentro de operações de e-commerce: fechar o mês, conferir repasse de marketplace, descobrir por que o caixa não batia com a venda. Os mesmos problemas apareciam em toda empresa, e quase nunca por falta de esforço. Faltava enxergar o número certo na hora certa.</p>
+        <p data-entra style="--i:1">Hoje somos uma consultoria financeira que une contabilidade e tecnologia. Entramos na operação, organizamos os números e, quando a planilha não dá conta, construímos o sistema que resolve.</p>
       </div>
-
-      <div class="demonstrativo">
-        <table>
-          <caption>Apuração de um produto no mês</caption>
-          <tbody>
-            <tr><th scope="row">Faturamento bruto</th><td>R$ 10.000,00</td></tr>
-            <tr class="menos"><th scope="row">Comissão do marketplace</th><td>− R$ 1.400,00</td></tr>
-            <tr class="menos"><th scope="row">Tarifa de frete</th><td>− R$ 900,00</td></tr>
-            <tr class="menos"><th scope="row">Imposto</th><td>− R$ 1.200,00</td></tr>
-            <tr class="menos"><th scope="row">Anúncios e afiliados</th><td>− R$ 1.100,00</td></tr>
-            <tr class="menos"><th scope="row">Custo do produto</th><td>− R$ 3.600,00</td></tr>
-            <tr class="total"><th scope="row">Margem</th><td><span>R$ 1.800,00</span></td></tr>
-          </tbody>
-        </table>
-        <small>Valores de exemplo, para mostrar o formato do relatório.</small>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloco" id="servicos">
-    <div class="largura">
-      <h2>O que a Apura faz</h2>
-      <p>Trabalhamos para sellers e marcas que vendem em mais de um marketplace e precisam enxergar o resultado financeiro da operação inteira em um lugar só.</p>
-
-      <div class="servicos">
-        <article>
-          <h3>Relatório financeiro consolidado</h3>
-          <p>Faturamento, cancelamentos, comissão, frete, imposto e custo de cada item vendido, por conta, marketplace, produto e dia.</p>
-        </article>
-        <article>
-          <h3>Gestão e acompanhamento de campanhas</h3>
-          <p>Investimento, cliques e receita de anúncios ligados ao produto vendido, para saber o que cada campanha devolveu em margem, e não só em vendas.</p>
-        </article>
-        <article>
-          <h3>Afiliados e criadores</h3>
-          <p>Comissões de afiliados ligadas ao pedido que geraram, separando a venda orgânica da venda por afiliado.</p>
-        </article>
-        <article>
-          <h3>Forecast do mês</h3>
-          <p>Projeção de faturamento e margem com base no ritmo real de vendas, com alerta quando o mês começa a fechar abaixo do previsto.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloco pautado">
-    <div class="largura">
-      <h2>Canais que apuramos</h2>
-      <p>Cada marketplace exporta os dados de um jeito. A Apura padroniza tudo no mesmo plano de contas.</p>
-      <ul class="canais">
-        <li>Mercado Livre</li>
-        <li>Shopee</li>
-        <li>TikTok Shop</li>
-        <li>Amazon</li>
-        <li>Magalu</li>
-        <li>Casas Bahia</li>
-        <li>Temu</li>
-        <li>Madeira Madeira</li>
-        <li>Site próprio</li>
+      <h3 class="origem__sub" data-entra>O que encontramos nas empresas</h3>
+      <ul class="dores">
+        <li data-entra style="--i:0"><strong>Vender bem e não saber quanto sobra.</strong><span>Comissão, frete, imposto, anúncio e custo do produto comem a venda, e a margem real só aparece semanas depois.</span></li>
+        <li data-entra style="--i:1"><strong>Um relatório diferente em cada canal.</strong><span>Cada marketplace exporta os dados do seu jeito. Juntar tudo à mão toma dias e deixa erro no caminho.</span></li>
+        <li data-entra style="--i:2"><strong>Anúncio sem resposta.</strong><span>O investimento em publicidade e afiliados cresce, mas ninguém liga o gasto ao produto que ele ajudou a vender.</span></li>
+        <li data-entra style="--i:3"><strong>Caixa que surpreende.</strong><span>Contas a pagar e a receber espalhadas, e o aperto só é percebido no dia do vencimento.</span></li>
+        <li data-entra style="--i:4"><strong>Equipe ocupada, dono no escuro.</strong><span>Todo mundo trabalha o dia inteiro e ninguém consegue dizer o que foi feito, para qual cliente e em quanto tempo.</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="bloco" id="como-funciona">
-    <div class="largura">
-      <h2>Como funciona</h2>
-      <ol class="passos">
-        <li>
-          <h3>Coleta</h3>
-          <p>Recebemos os relatórios de vendas, anúncios e afiliados de cada conta, com a autorização do cliente.</p>
-        </li>
-        <li>
-          <h3>Tratamento</h3>
-          <p>Aplicamos as taxas de cada canal, o imposto e a tabela de custos do cliente em cada item vendido.</p>
-        </li>
-        <li>
-          <h3>Conferência</h3>
-          <p>Os totais do relatório final são comparados com os relatórios de origem antes de qualquer entrega.</p>
-        </li>
-        <li>
-          <h3>Entrega</h3>
-          <p>O cliente recebe o painel e o resumo do mês: o que vendeu, o que custou e onde agir.</p>
-        </li>
-      </ol>
+  <!-- 0.06–0.92 do progresso: quatro trechos da linha, um por etapa -->
+  <section class="palco" id="jornada" aria-labelledby="jornada-titulo">
+    <div class="palco__pino">
+      <div class="largura palco__grade">
+        <div>
+          <h2 id="jornada-titulo">Do diagnóstico à decisão</h2>
+          <div class="barras" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+          <ol class="etapas">
+            <li class="ligada">
+              <span class="n">1 de 4</span>
+              <h3>Diagnóstico</h3>
+              <p>Levantamos entradas, saídas, custos e margem como eles são de fato. Às vezes a linha desce nessa hora, porque passa a mostrar o número verdadeiro.</p>
+            </li>
+            <li>
+              <span class="n">2 de 4</span>
+              <h3>Fluxo de caixa</h3>
+              <p>Contas a pagar e a receber em um lugar só, com o caixa realizado e o projetado para os próximos meses.</p>
+            </li>
+            <li>
+              <span class="n">3 de 4</span>
+              <h3>Rotina</h3>
+              <p>Cada demanda com responsável, prazo e tempo registrado. A equipe sabe o que fazer hoje e você sabe o que foi feito.</p>
+            </li>
+            <li>
+              <span class="n">4 de 4</span>
+              <h3>Decisão</h3>
+              <p>Com a margem por produto e por canal no painel, preço, anúncio e compra deixam de ser palpite.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="lado-grafico">
+          <svg class="grafico" viewBox="0 0 1200 600" role="img" aria-label="Uma linha de resultado que cai no diagnóstico e sobe pelas etapas de fluxo de caixa, rotina e decisão.">
+            <g aria-hidden="true" stroke="#fff" stroke-opacity="0.08" stroke-width="1.5">
+              <line x1="60" y1="140" x2="1160" y2="140" /><line x1="60" y1="260" x2="1160" y2="260" />
+              <line x1="60" y1="380" x2="1160" y2="380" /><line x1="60" y1="500" x2="1160" y2="500" />
+            </g>
+            <g aria-hidden="true" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="3 8">
+              <path d="M80 330 C 170 330, 250 450, 340 450" />
+              <path d="M340 450 C 440 450, 520 370, 620 360" />
+              <path d="M620 360 C 720 350, 790 250, 880 230" />
+              <path d="M880 230 C 970 210, 1040 110, 1120 90" />
+            </g>
+            <g class="trechos" fill="none" stroke="#F0B44C" stroke-width="5" stroke-linecap="round">
+              <path pathLength="1" stroke-dasharray="1 1" d="M80 330 C 170 330, 250 450, 340 450" />
+              <path pathLength="1" stroke-dasharray="1 1" d="M340 450 C 440 450, 520 370, 620 360" />
+              <path pathLength="1" stroke-dasharray="1 1" d="M620 360 C 720 350, 790 250, 880 230" />
+              <path pathLength="1" stroke-dasharray="1 1" d="M880 230 C 970 210, 1040 110, 1120 90" />
+            </g>
+            <g class="pontos" aria-hidden="true">
+              <g><circle cx="340" cy="450" r="9" fill="#0C1626" stroke="#F0B44C" stroke-width="4" /><text x="340" y="500" text-anchor="middle">Diagnóstico</text></g>
+              <g><circle cx="620" cy="360" r="9" fill="#0C1626" stroke="#F0B44C" stroke-width="4" /><text x="620" y="410" text-anchor="middle">Fluxo de caixa</text></g>
+              <g><circle cx="880" cy="230" r="9" fill="#0C1626" stroke="#F0B44C" stroke-width="4" /><text x="880" y="280" text-anchor="middle">Rotina</text></g>
+              <g><circle cx="1120" cy="90" r="9" fill="#0C1626" stroke="#F0B44C" stroke-width="4" /><text x="1150" y="145" text-anchor="end">Decisão</text></g>
+            </g>
+            <g class="cursor" aria-hidden="true" transform="translate(80 330)"><circle r="16" fill="#F0B44C" opacity="0.25" /><circle r="6" fill="#fff" /></g>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="bloco pautado dados" id="dados">
+  <section class="bloco" id="ferramentas">
     <div class="largura">
-      <div>
-        <h2>Uso de dados e integrações</h2>
-      </div>
-      <div>
-        <ul>
-          <li>Acessamos apenas as contas de marketplace e de anúncios que o próprio cliente autoriza, e somente para produzir os relatórios dele.</li>
-          <li>A integração com a TikTok API for Business serve para ler dados de campanhas, investimento e desempenho das contas autorizadas, e para apoiar a gestão dessas campanhas a pedido do cliente.</li>
-          <li>Os dados de um cliente não são compartilhados com outros clientes nem vendidos a terceiros.</li>
-          <li>O cliente pode revogar o acesso e pedir a exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:lucas@apuradigital.com">lucas@apuradigital.com</a>.</li>
-        </ul>
+      <h2 data-entra>Ferramentas que nós construímos</h2>
+      <p class="entrada" data-entra>A consultoria não termina em uma planilha. Cada dor que encontramos virou um sistema nosso, usado todos os dias na operação dos clientes.</p>
+      <div class="ferramentas">
+        <article class="ferramenta" data-entra style="--i:0">
+          <h3>Marketplace Dashboard</h3>
+          <p>Vendas, taxas, imposto, anúncios, afiliados e custo de cada marketplace viram margem por produto, por conta e por dia. Cancelamentos e devoluções entram na conta, para a margem não parecer maior do que é.</p>
+          <ul>
+            <li>Mercado Livre, Shopee, TikTok Shop, Amazon, Magalu e outros</li>
+            <li>Totais conferidos com os relatórios de origem</li>
+            <li>Previsão de fechamento do mês</li>
+            <li>Alerta quando o mês caminha abaixo do previsto</li>
+          </ul>
+        </article>
+        <article class="ferramenta" data-entra style="--i:1">
+          <h3>Gestão de Demandas</h3>
+          <p>As tarefas da equipe por cliente e por canal, com tempo registrado, metas e histórico. O gestor acompanha todos; cada colaborador cuida do próprio dia.</p>
+          <ul>
+            <li>Cada pessoa vê e gerencia o próprio dia</li>
+            <li>Indicadores por empresa e por canal</li>
+            <li>Resumo do dia organizado automaticamente</li>
+            <li>Lembretes que viram tarefa na data marcada</li>
+          </ul>
+        </article>
+        <article class="ferramenta" data-entra style="--i:2">
+          <h3>Fluxo de Caixa</h3>
+          <p>Contas a pagar e a receber, clientes, fornecedores e categorias em um só lugar, com o que já entrou, o que já saiu e o que está previsto.</p>
+          <ul>
+            <li>Caixa realizado e projetado</li>
+            <li>Importação de notas fiscais em XML</li>
+            <li>Relatório mensal em Excel e PDF</li>
+            <li>Indicadores e gráficos para a gestão</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="bloco contato" id="contato">
+  <section class="bloco bloco--branco" id="principios">
+    <div class="largura">
+      <h2 data-entra>Por que confiar no número</h2>
+      <p class="entrada" data-entra>Relatório bonito com número errado é pior do que não ter relatório. Três regras valem para tudo o que entregamos.</p>
+      <div class="frentes frentes--tres">
+        <article data-entra style="--i:0">
+          <h3>Conferido antes de entregar</h3>
+          <p>Os totais de cada relatório são comparados com os dados de origem. Se não bate, não sai.</p>
+        </article>
+        <article data-entra style="--i:1">
+          <h3>Uma fonte de verdade</h3>
+          <p>Painel, previsão e resumo leem a mesma base. Um número não muda conforme a tela em que você olha.</p>
+        </article>
+        <article data-entra style="--i:2">
+          <h3>Histórico preservado</h3>
+          <p>Cada correção guarda a versão anterior. Dá para saber o que mudou, quando e por quê.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="consultoria">
+    <div class="largura">
+      <h2 data-entra>Consultoria e mentoria</h2>
+      <div class="frentes">
+        <article data-entra>
+          <h3>Para empresas</h3>
+          <p>Entramos na operação, organizamos os números e deixamos a rotina funcionando com a sua equipe.</p>
+          <ul>
+            <li>Diagnóstico financeiro: margem, custos e caixa</li>
+            <li>Implantação do fluxo de caixa e da rotina de demandas</li>
+            <li>Acompanhamento do resultado, com foco em quem vende em marketplace</li>
+          </ul>
+        </article>
+        <article data-entra style="--i:1">
+          <h3>Para pessoas</h3>
+          <p>Mentoria para quem quer colocar as próprias finanças em ordem e manter o controle sozinho depois.</p>
+          <ul>
+            <li>Orçamento e organização das contas</li>
+            <li>Separação entre o dinheiro da pessoa e o da empresa</li>
+            <li>Planejamento de metas e reservas</li>
+          </ul>
+        </article>
+      </div>
+      <p class="nota" data-entra>A Apura não faz recomendação de investimentos.</p>
+    </div>
+  </section>
+
+  <section class="bloco bloco--branco" id="quem">
+    <div class="largura quem">
+      <img data-entra src="foto.jpg" width="900" height="900" alt="Retrato de Jhonny Biscassi" loading="lazy">
+      <div data-entra style="--i:1">
+        <h2>Quem atende você</h2>
+        <h3>Jhonny Biscassi</h3>
+        <p>Tenho 23 anos e estou há cerca de cinco no mercado financeiro e contábil, com passagem por empresas de perfis diferentes. Sou formado em Contabilidade e técnico em Contabilidade.</p>
+        <p>Além dos números, desenvolvo sistemas: as ferramentas da Apura nasceram dos problemas que encontrei na rotina dos clientes.</p>
+        <p><a href="https://www.linkedin.com/in/jhonny-biscassi-2642aa227" target="_blank" rel="noopener">Ver perfil no LinkedIn</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
     <div class="largura">
       <h2>Fale com a Apura</h2>
-      <p>Conte quais marketplaces você usa e quantas contas tem. Respondemos com o que é preciso para começar a apuração.</p>
-      <a class="email" href="mailto:lucas@apuradigital.com">lucas@apuradigital.com</a>
+      <p>Conte em poucas linhas como está o financeiro hoje. Respondemos com o primeiro passo que faz sentido para o seu caso.</p>
+      <div class="canais">
+        <a class="botao" href="https://wa.me/5519999492038?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Apura%20e%20quero%20falar%20sobre%20consultoria%20financeira." target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Falar no WhatsApp</span></a>
+        <a class="canal" href="https://www.linkedin.com/in/jhonny-biscassi-2642aa227" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </section>
 
@@ -288,10 +375,100 @@
 
 <footer>
   <div class="largura">
-    <p>Apura é uma marca de LUCAS FELIPE FERREIRA LTDA · Brasil</p>
+    <p>Apura é uma marca de Jhonny Wellington Biscassi de Lima · Brasil</p>
     <p><a href="https://apuradigital.com/">apuradigital.com</a></p>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var clamp = function (v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, v)); };
+  var range = function (v, a, b) { return clamp((v - a) / (b - a)); };
+  var easeOutCubic = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+  var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenis = null;
+  if (!reduzido && window.Lenis) {
+    try { lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 }); } catch (e) { lenis = null; }
+  }
+
+  // palco: a linha se desenha em quatro trechos
+  var palco = document.querySelector('#jornada');
+  var trechos = [].slice.call(palco.querySelectorAll('.trechos path'));
+  var pontos = [].slice.call(palco.querySelectorAll('.pontos > g'));
+  var etapas = [].slice.call(palco.querySelectorAll('.etapas li'));
+  var barras = [].slice.call(palco.querySelectorAll('.barras b'));
+  var cursor = palco.querySelector('.cursor');
+  var comprimentos = trechos.map(function (t) { return t.getTotalLength(); });
+  var JANELA = [0.06, 0.92];
+  var ultimo = -1, atual = -1;
+
+  function desenha() {
+    var rect = palco.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (rect.bottom < 0 || rect.top > vh) return;
+    var p = clamp(-rect.top / Math.max(1, rect.height - vh));
+    if (Math.abs(p - ultimo) < 0.00005) return;
+    ultimo = p;
+    var u = range(p, JANELA[0], JANELA[1]) * trechos.length;
+    var ativo = clamp(Math.floor(u), 0, trechos.length - 1);
+    var pos = null;
+    for (var i = 0; i < trechos.length; i++) {
+      var k = easeOutCubic(clamp(u - i));
+      if (i === ativo) pos = trechos[i].getPointAtLength(comprimentos[i] * k);
+      trechos[i].style.strokeDashoffset = String(1 - k);
+      barras[i].style.transform = 'scaleX(' + clamp(u - i) + ')';
+      pontos[i].classList.toggle('ligado', k > 0.97);
+    }
+    if (pos) cursor.setAttribute('transform', 'translate(' + pos.x + ' ' + pos.y + ')');
+    if (ativo !== atual) {
+      atual = ativo;
+      etapas.forEach(function (li, j) { li.classList.toggle('ligada', j === ativo); });
+    }
+  }
+
+  function quadro(t) {
+    if (lenis) lenis.raf(t);
+    desenha();
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+
+  // links internos deslizam pelo mesmo motor
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var alvo = document.querySelector(a.getAttribute('href'));
+    if (!alvo) return;
+    ev.preventDefault();
+    if (lenis) lenis.scrollTo(alvo, { duration: 1.4 }); else alvo.scrollIntoView();
+  });
+
+  // entradas
+  var alvos = [].slice.call(document.querySelectorAll('[data-entra]'));
+  if (!('IntersectionObserver' in window)) {
+    alvos.forEach(function (el) { el.classList.add('dentro'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('dentro');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+<script>
+  // se o script principal falhar, nada fica escondido
+  setTimeout(function () {
+    document.querySelectorAll('[data-entra]:not(.dentro)').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('dentro');
+    });
+  }, 2000);
+</script>
 </body>
 </html>
